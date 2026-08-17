@@ -1,1 +1,16 @@
-{"name": "微助AI 2.0", "short_name": "微助AI", "start_url": ".", "display": "standalone", "background_color": "#f5f5f7", "theme_color": "#f5f5f7", "lang": "zh-CN", "icons": [{"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
+{
+  "name": "微助AI 3.0",
+  "short_name": "微助AI",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

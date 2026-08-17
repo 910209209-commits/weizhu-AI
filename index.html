@@ -3,137 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
-<title>微助AI 2.0</title>
+<title>微助AI 3.0</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f7;color:#171717;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif}
-button,textarea,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:96px}
-header{padding:22px 20px 12px;position:sticky;top:0;z-index:5;background:#f5f5f7ee;backdrop-filter:blur(20px)}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:27px;font-weight:800;letter-spacing:-1px}.sub{font-size:12px;color:#8a8a90;margin-top:3px}.avatar{width:40px;height:40px;border-radius:14px;background:#111;color:#fff;display:grid;place-items:center;font-weight:700}
-main{padding:10px 16px}.hero{background:#111;color:#fff;border-radius:28px;padding:23px;margin:4px 2px 18px;box-shadow:0 15px 40px #0001}.hero h1{margin:0 0 7px;font-size:24px}.hero p{margin:0;color:#c8c8cc;font-size:13px;line-height:1.7}
-.title{font-weight:700;font-size:14px;margin:22px 5px 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#fff;border:1px solid #e7e7eb;border-radius:22px;padding:17px;text-align:left;min-height:138px;box-shadow:0 5px 20px #00000006}.icon{font-size:27px}.card h3{font-size:16px;margin:10px 0 5px}.card p{font-size:12px;line-height:1.5;color:#8a8a90;margin:0}.tips{background:#fff;border:1px solid #e7e7eb;border-radius:20px;padding:16px;color:#666;font-size:13px;line-height:1.7}
-nav{position:fixed;bottom:0;left:0;right:0;height:80px;background:#fffffff2;backdrop-filter:blur(20px);border-top:1px solid #e8e8eb;z-index:10}.nav{max-width:720px;margin:auto;height:100%;display:flex;justify-content:space-around}.nav button{background:none;color:#888;font-size:11px;border:0}.nav b{display:block;font-size:20px;margin-bottom:3px;font-weight:500}.nav .on{color:#111}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;max-width:760px;margin:auto;background:#f7f7f8;border-radius:28px 28px 0 0;padding:20px 18px calc(25px + env(safe-area-inset-bottom));max-height:91vh;overflow:auto}.head{display:flex;justify-content:space-between;align-items:center}.head h2{margin:0;font-size:20px}.x{border:0;border-radius:50%;width:34px;height:34px;background:#e6e6e8;font-size:20px}
-.field{margin-top:15px}.field label{display:block;color:#8a8a90;font-size:12px;margin-bottom:7px}.field textarea{width:100%;min-height:135px;padding:13px;border:1px solid #e5e5e8;border-radius:17px;background:#fff;resize:vertical;outline:none}.primary{width:100%;border:0;border-radius:17px;background:#111;color:#fff;padding:14px;margin-top:13px;font-weight:700}.output{display:none;margin-top:14px}.answer{background:#fff;border:1px solid #e5e5e8;border-radius:17px;padding:14px;margin-top:10px;line-height:1.65;white-space:pre-wrap}.copy{margin-top:9px;padding:8px 12px;border:0;border-radius:10px;background:#ededf0;font-size:12px}.upload{border:1px dashed #c9c9ce;border-radius:17px;padding:20px;text-align:center;background:#fff;color:#777;margin-top:12px}.toast{display:none;position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:9px 15px;border-radius:99px;z-index:30;font-size:13px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#151515;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:94px}
+header{padding:20px 18px 12px;position:sticky;top:0;z-index:5;background:#f6f7f9ed;backdrop-filter:blur(20px)}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:27px;font-weight:850;letter-spacing:-1px}.tag{font-size:11px;color:#8b8d94;margin-top:3px}.avatar{width:42px;height:42px;border-radius:14px;background:#151515;color:#fff;display:grid;place-items:center;font-weight:700}
+main{padding:6px 16px}.hero{background:#151515;color:#fff;border-radius:27px;padding:22px;margin:4px 0 19px;box-shadow:0 14px 38px #0002}.hero .pill{display:inline-block;background:#ffffff17;border:1px solid #ffffff22;padding:5px 9px;border-radius:99px;font-size:11px;color:#ddd;margin-bottom:12px}.hero h1{font-size:24px;margin:0 0 7px}.hero p{font-size:13px;line-height:1.7;color:#c8c8cc;margin:0}
+.section-title{font-size:14px;font-weight:750;margin:20px 3px 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tool{border:1px solid #e5e6e9;background:#fff;border-radius:22px;padding:16px;min-height:142px;text-align:left;box-shadow:0 7px 22px #00000008}.tool:active{transform:scale(.98)}.ico{font-size:27px}.tool h3{font-size:16px;margin:10px 0 5px}.tool p{font-size:12px;line-height:1.55;color:#8b8d94;margin:0}.wide{grid-column:span 2;min-height:96px;display:flex;gap:14px;align-items:center}.wide .ico{font-size:30px}.wide h3{margin-top:0}
+.note{background:#fff;border:1px solid #e5e6e9;border-radius:20px;padding:15px;font-size:12px;line-height:1.7;color:#6f7178}
+nav{position:fixed;bottom:0;left:0;right:0;height:78px;background:#fffffff0;backdrop-filter:blur(18px);border-top:1px solid #e6e6e8;z-index:10}.nav{height:100%;max-width:700px;margin:auto;display:flex;justify-content:space-around}.nav button{border:0;background:none;color:#888;font-size:10px}.nav b{display:block;font-size:20px;font-weight:500;margin-bottom:3px}.nav .active{color:#151515}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end}.modal.show{display:flex}.sheet{width:100%;max-width:760px;margin:auto;background:#f7f7f8;border-radius:28px 28px 0 0;padding:18px 17px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.head{display:flex;justify-content:space-between;align-items:center}.head h2{font-size:20px;margin:0}.close{border:0;background:#e8e8eb;border-radius:50%;width:34px;height:34px;font-size:20px}.field{margin-top:15px}.field label{font-size:12px;color:#777b83;display:block;margin-bottom:7px}.field textarea{width:100%;min-height:125px;border:1px solid #dedfe3;border-radius:17px;background:#fff;padding:13px;outline:none;resize:vertical}.selects{display:flex;gap:8px;margin-top:10px;overflow:auto}.chip{white-space:nowrap;border:1px solid #dddfe3;background:#fff;border-radius:99px;padding:8px 12px;font-size:12px}.chip.on{background:#151515;color:#fff;border-color:#151515}.primary{width:100%;border:0;background:#151515;color:#fff;border-radius:17px;padding:14px;margin-top:12px;font-weight:700}.result{display:none;margin-top:13px}.answer{background:#fff;border:1px solid #e1e2e6;border-radius:17px;padding:14px;margin-top:9px;line-height:1.7;font-size:14px}.answer small{color:#8a8c93;font-size:11px}.copy{border:0;background:#eeeef1;border-radius:10px;padding:7px 11px;font-size:11px;margin-top:8px}.upload{border:1px dashed #cfd1d6;border-radius:17px;padding:18px;text-align:center;background:#fff;color:#747780;font-size:13px;margin-top:12px}.toast{display:none;position:fixed;top:17px;left:50%;transform:translateX(-50%);background:#151515;color:#fff;padding:9px 15px;border-radius:99px;z-index:30;font-size:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}.wide{grid-column:span 3}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="top"><div><div class="brand">微助AI</div><div class="sub">微信效率助手 · 2.0</div></div><div class="avatar">微</div></div></header>
+<header><div class="top"><div><div class="brand">微助AI</div><div class="tag">3.0 · 微信与工作效率助手</div></div><div class="avatar">AI</div></div></header>
 <main>
-<section class="hero"><h1>把微信里的琐事，交给 AI。</h1><p>截图、聊天、工作安排，快速整理成可以直接复制使用的内容。</p></section>
-<div class="title">AI工具</div>
+<section class="hero"><span class="pill">效率 · 表达 · 整理</span><h1>把琐事交给 AI，<br>让你少打字、多办事。</h1><p>聊天回复、工作材料、待办整理，集中在一个手机工具里。</p></section>
+<div class="section-title">常用工具</div>
 <div class="grid">
-<button type="button" class="card" onclick="openTool('reply')"><div class="icon">💬</div><h3>微信回复</h3><p>输入对方的话，生成 3 种不同语气的回复。</p></button>
-<button type="button" class="card" onclick="openTool('screenshot')"><div class="icon">📸</div><h3>聊天截图</h3><p>上传微信截图，预留 AI 识别与回复入口。</p></button>
-<button type="button" class="card" onclick="openTool('doc')"><div class="icon">📄</div><h3>公文助手</h3><p>通知、函、汇报、整改材料快速起草。</p></button>
-<button type="button" class="card" onclick="openTool('summary')"><div class="icon">🧠</div><h3>工作总结</h3><p>把零散工作整理成正式、清晰的总结。</p></button>
-<button type="button" class="card" onclick="openTool('todo')"><div class="icon">✅</div><h3>待办整理</h3><p>把一段杂乱安排变成清晰任务清单。</p></button>
-<button type="button" class="card" onclick="openTool('moment')"><div class="icon">✨</div><h3>朋友圈文案</h3><p>一句话生成自然、不油腻的朋友圈文案。</p></button>
+<button class="tool" onclick="openTool('reply')"><div class="ico">💬</div><h3>微信回复</h3><p>同一句话，生成稳妥、自然、高情商三种回复。</p></button>
+<button class="tool" onclick="openTool('shot')"><div class="ico">📸</div><h3>截图助手</h3><p>上传聊天截图，下一步接入 OCR 自动识别。</p></button>
+<button class="tool" onclick="openTool('doc')"><div class="ico">📄</div><h3>公文助手</h3><p>通知、函、汇报、整改材料快速起草。</p></button>
+<button class="tool" onclick="openTool('summary')"><div class="ico">🧠</div><h3>工作总结</h3><p>把零散工作整理成正式、清晰的文字。</p></button>
+<button class="tool" onclick="openTool('todo')"><div class="ico">✅</div><h3>待办整理</h3><p>把杂乱安排变成清晰的任务清单。</p></button>
+<button class="tool" onclick="openTool('moment')"><div class="ico">✨</div><h3>朋友圈</h3><p>生成自然、不油腻的朋友圈文案。</p></button>
+<button class="tool wide" onclick="toast('历史记录功能将在下一版接入')"><div class="ico">🕘</div><div><h3>历史记录</h3><p>保存最近生成的内容，随时复制使用。</p></div></button>
 </div>
-<div class="title">使用小贴士</div><div class="tips">当前版本已经修复工具按钮无法弹窗的问题。截图功能下一阶段接入真正的 OCR + AI 接口。</div>
+<div class="section-title">今天怎么用</div>
+<div class="note">💡 直接把微信里的一句话复制进来即可。3.0 先把交互和手机体验做好，后续再接入真正的 AI API 和 OCR。</div>
 </main>
 </div>
 <nav><div class="nav">
-<button type="button" class="on"><b>⌂</b>首页</button>
-<button type="button" onclick="openTool('reply')"><b>✦</b>AI助手</button>
-<button type="button" onclick="toast('历史记录将在下一版加入')"><b>◷</b>记录</button>
-<button type="button" onclick="shareApp()"><b>↗</b>分享</button>
+<button class="active"><b>⌂</b>首页</button><button onclick="openTool('reply')"><b>✦</b>AI</button><button onclick="toast('历史记录将在下一版接入')"><b>◷</b>记录</button><button onclick="shareApp()"><b>↗</b>分享</button>
 </div></nav>
-
-<div class="modal" id="modal">
-<div class="sheet">
-<div class="head"><h2 id="ttl">微信回复</h2><button type="button" class="x" onclick="closeTool()">×</button></div>
-<div id="upload"></div>
-<div class="field"><label id="lab">对方说了什么？</label><textarea id="inp"></textarea></div>
-<button type="button" class="primary" onclick="generate()">AI生成</button>
-<div class="output" id="out"></div>
-</div>
-</div>
+<div class="modal" id="modal"><div class="sheet">
+<div class="head"><h2 id="title">微信回复</h2><button class="close" onclick="closeTool()">×</button></div>
+<div id="extra"></div>
+<div class="field"><label id="label">把对方的话粘贴进来</label><textarea id="input"></textarea></div>
+<div class="selects" id="chips"><button class="chip on" onclick="tone(this,'稳妥')">稳妥</button><button class="chip" onclick="tone(this,'自然')">自然</button><button class="chip" onclick="tone(this,'高情商')">高情商</button></div>
+<button class="primary" onclick="generate()">生成内容</button>
+<div class="result" id="result"></div>
+</div></div>
 <div class="toast" id="toast"></div>
-
 <script>
-var mode='reply';
-var cfg={
-reply:['微信回复','对方说了什么？','例如：领导说“这个材料今天下班前给我”'],
-screenshot:['聊天截图','图片内容','上传截图后，下一步接入 OCR + AI 自动识别'],
-doc:['公文助手','需要写什么？','例如：写一份关于小区消防隐患整改的通知'],
-summary:['工作总结','把工作内容粘贴进来','例如：本周检查了 6 个小区，发现 12 个问题……'],
-todo:['待办整理','把安排粘贴进来','例如：明天上午检查小区，下午发整改函，周五跟进'],
-moment:['朋友圈文案','你想发什么？','例如：周末带孩子出去玩，天气很好']
+var mode='reply',toneName='稳妥';
+var info={
+reply:['微信回复','把对方的话粘贴进来','例如：领导说“这个材料今天下班前给我”'],
+shot:['截图助手','补充说明（可选）','上传截图后将接入 OCR + AI 自动回复'],
+doc:['公文助手','告诉我需要写什么','例如：写一份关于小区消防隐患整改的函'],
+summary:['工作总结','把工作内容粘贴进来','例如：本周检查了6个小区，发现12个问题'],
+todo:['待办整理','把安排粘贴进来','例如：明天上午检查小区，下午发整改函'],
+moment:['朋友圈文案','告诉我你想表达什么','例如：周末带孩子出去玩，天气很好']
 };
-
-function el(id){return document.getElementById(id);}
-
+function $(id){return document.getElementById(id)}
 function openTool(m){
- mode=m;
- var c=cfg[m];
- el('ttl').textContent=c[0];
- el('lab').textContent=c[1];
- el('inp').placeholder=c[2];
- el('inp').value='';
- el('out').style.display='none';
- el('out').innerHTML='';
- if(m==='screenshot'){
-   el('upload').innerHTML='<div class="upload">📷 选择微信聊天截图<br><input type="file" accept="image/*" onchange="toast(\\'图片已选择，OCR接口待接入\\')"></div>';
- }else{
-   el('upload').innerHTML='';
- }
- el('modal').classList.add('show');
+ mode=m; var x=info[m]; $('title').textContent=x[0];$('label').textContent=x[1];$('input').placeholder=x[2];$('input').value='';$('result').style.display='none';$('result').innerHTML='';
+ $('chips').style.display=m==='reply'?'flex':'none';
+ $('extra').innerHTML=m==='shot'?'<div class="upload">📷 <b>选择微信截图</b><br><input type="file" accept="image/*" onchange="toast(\\'截图已选择，OCR功能下一版接入\\')"></div>':'';
+ $('modal').classList.add('show');
 }
-
-function closeTool(){el('modal').classList.remove('show');}
-
+function closeTool(){$('modal').classList.remove('show')}
+function tone(btn,t){toneName=t;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));btn.classList.add('on')}
 function generate(){
- var v=el('inp').value.trim();
- if(!v){toast('先输入内容');return;}
+ var v=$('input').value.trim();if(!v){toast('先输入一点内容');return}
  var a=[];
  if(mode==='reply'){
-   a=[
-    '收到，我马上处理，今天下班前整理好发您。',
-    '好的，我了解了，我现在处理，有进展第一时间跟您说。',
-    '收到，确实还差一点，我马上抓紧完善，尽快给您一个完整版本。'
-   ];
- }else if(mode==='moment'){
-   a=['认真生活，慢慢变好。记录一下今天的小确幸。','有风、有阳光，还有一起出发的人。','生活不需要太满，快乐刚刚好。'];
- }else if(mode==='todo'){
-   a=['【待办清单】\\n□ '+v.replace(/，/g,'\\n□ ').replace(/。$/,'')];
- }else if(mode==='summary'){
-   a=['【工作总结】\\n一是扎实推进相关工作，及时掌握工作进展；二是围绕重点任务开展检查和跟踪整改；三是针对发现的问题逐项督促落实，确保工作取得实效。'];
- }else if(mode==='doc'){
-   a=['【材料初稿】\\n为进一步做好相关工作，现结合实际情况，提出如下要求：一、提高思想认识；二、明确工作责任；三、抓好问题整改；四、加强跟踪问效。请结合实际认真落实。'];
- }else{
-   a=['当前版本已完成截图上传入口，下一步接入 OCR 后将自动识别聊天内容并生成回复。'];
- }
- var html='';
- for(var i=0;i<a.length;i++){
-   var safe=a[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-   html+='<div class="answer"><b>'+(a.length>1?'方案 '+(i+1):'AI结果')+'</b><br>'+safe+'<br><button type="button" class="copy" onclick="copyText('+JSON.stringify(a[i])+')">复制</button></div>';
- }
- el('out').innerHTML=html;
- el('out').style.display='block';
+  if(toneName==='稳妥') a=['收到，我马上处理，今天下班前整理好发您。','好的，我了解了，我现在抓紧处理，有进展第一时间跟您说。','收到，我再认真核一下，尽快给您一个完整版本。'];
+  else if(toneName==='自然') a=['好的，我马上弄，今天给您。','收到，我这边抓紧处理，弄好就发您。','没问题，我现在处理一下，稍后给您。'];
+  else a=['好的，收到。我再把细节认真核一遍，确保材料完整，今天下班前给您。','收到，我马上处理。我会把相关内容再梳理一下，尽量一次给您一个完整版本。','好的，我明白您的要求了，我这边抓紧完善，有需要调整的地方我再及时跟您沟通。'];
+ }else if(mode==='moment') a=['认真生活，慢慢变好。记录一下今天的小确幸。','有风、有阳光，还有一起出发的人，刚刚好。','生活不需要太满，快乐刚刚好。'];
+ else if(mode==='todo') a=['【待办清单】\\n□ '+v.replace(/[，,；;]/g,'\\n□ ').replace(/。$/,'')];
+ else if(mode==='summary') a=['【工作总结】\\n一是扎实推进相关工作，及时掌握工作进展；二是围绕重点任务开展检查和跟踪整改；三是针对发现的问题逐项督促落实，确保各项任务落到实处、取得实效。'];
+ else if(mode==='doc') a=['【材料初稿】\\n为进一步做好相关工作，现结合实际情况，提出如下要求：一、提高思想认识；二、明确工作责任；三、抓好问题整改；四、加强跟踪问效。请结合实际认真抓好落实。'];
+ else a=['截图上传入口已经准备好。下一步接入 OCR 后，可以自动识别聊天内容并生成多种回复。'];
+ var h='';a.forEach(function(t,i){h+='<div class="answer"><small>'+((a.length>1)?('方案 '+(i+1)):'AI结果')+'</small><br>'+esc(t).replace(/\\n/g,'<br>')+'<br><button class="copy" onclick="copyText('+JSON.stringify(t)+')">复制</button></div>'});$('result').innerHTML=h;$('result').style.display='block'
 }
-
-function copyText(t){
- if(navigator.clipboard && navigator.clipboard.writeText){
-   navigator.clipboard.writeText(t).then(function(){toast('已复制，可直接粘贴到微信');},function(){fallbackCopy(t);});
- }else{fallbackCopy(t);}
-}
-function fallbackCopy(t){
- var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制，可直接粘贴到微信');
-}
-function toast(t){
- var e=el('toast');e.textContent=t;e.style.display='block';setTimeout(function(){e.style.display='none';},1600);
-}
-function shareApp(){
- if(navigator.share){navigator.share({title:'微助AI 2.0',text:'微信效率助手',url:location.href}).catch(function(){});}
- else{copyText(location.href);}
-}
-el('modal').addEventListener('click',function(e){if(e.target===el('modal'))closeTool();});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('已复制，可粘贴到微信')).catch(()=>fallback(t));else fallback(t)}
+function fallback(t){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();toast('已复制，可粘贴到微信')}
+function toast(t){var x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1600)}
+function shareApp(){if(navigator.share)navigator.share({title:'微助AI 3.0',text:'微信与工作效率助手',url:location.href}).catch(()=>{});else copyText(location.href)}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeTool()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
